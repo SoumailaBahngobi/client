@@ -1,0 +1,16 @@
+{
+  "id": "local-environment",
+  "name": "Localhost",
+  "values": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8000",
+      "enabled": true
+    },
+    {
+      "key": "clientId",
+      "value": "1",
+      "enabled": true
+    }
+  ]
+}

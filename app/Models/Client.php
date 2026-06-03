@@ -10,6 +10,8 @@ class Client extends Model
 {
     use HasFactory, SoftDeletes;
 
+    protected $table = 'client';
+
     protected $fillable = [
         'type',
         'nom',
@@ -128,12 +130,6 @@ class Client extends Model
         $adresse .= ", {$this->ville_livraison}, {$this->pays_livraison}";
         return $adresse;
     }
-
-    // Relation avec les factures (à créer plus tard)
-    // public function factures()
-    // {
-    //     return $this->hasMany(Facture::class);
-    // }
 
     // Boot method pour les événements du modèle
     protected static function boot()

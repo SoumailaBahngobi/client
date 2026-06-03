@@ -1,0 +1,104 @@
+{
+  "id": "client-api-collection",
+  "name": "Client API",
+  "order": [
+    "list-clients",
+    "create-client",
+    "get-client",
+    "update-client",
+    "delete-client",
+    "search-clients",
+    "get-by-type"
+  ],
+  "requests": [
+    {
+      "id": "list-clients",
+      "name": "List Clients",
+      "url": "{{baseUrl}}/api/clients",
+      "method": "GET",
+      "headers": [],
+      "body": {
+        "type": "none"
+      },
+      "description": "Liste paginée des clients."
+    },
+    {
+      "id": "create-client",
+      "name": "Create Client",
+      "url": "{{baseUrl}}/api/clients",
+      "method": "POST",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"type\": \"particulier\",\n  \"nom\": \"Jean Dupont\",\n  \"email\": \"jean.dupont@example.com\",\n  \"telephone\": \"+221700000000\",\n  \"adresse_facturation\": \"Rue de la Paix\",\n  \"ville_facturation\": \"Dakar\",\n  \"pays_facturation\": \"Sénégal\"\n}"
+      },
+      "description": "Créer un nouveau client."
+    },
+    {
+      "id": "get-client",
+      "name": "Get Client",
+      "url": "{{baseUrl}}/api/clients/{{clientId}}",
+      "method": "GET",
+      "headers": [],
+      "body": {
+        "type": "none"
+      },
+      "description": "Récupérer un client par ID."
+    },
+    {
+      "id": "update-client",
+      "name": "Update Client",
+      "url": "{{baseUrl}}/api/clients/{{clientId}}",
+      "method": "PUT",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"nom\": \"Jean D. Updated\",\n  \"telephone\": \"+221770000001\"\n}"
+      },
+      "description": "Modifier un client existant."
+    },
+    {
+      "id": "delete-client",
+      "name": "Delete Client",
+      "url": "{{baseUrl}}/api/clients/{{clientId}}",
+      "method": "DELETE",
+      "headers": [],
+      "body": {
+        "type": "none"
+      },
+      "description": "Supprimer un client (soft delete)."
+    },
+    {
+      "id": "search-clients",
+      "name": "Search Clients",
+      "url": "{{baseUrl}}/api/clients/search/Jean",
+      "method": "GET",
+      "headers": [],
+      "body": {
+        "type": "none"
+      },
+      "description": "Rechercher des clients par terme."
+    },
+    {
+      "id": "get-by-type",
+      "name": "Get Clients by Type",
+      "url": "{{baseUrl}}/api/clients/type/particulier",
+      "method": "GET",
+      "headers": [],
+      "body": {
+        "type": "none"
+      },
+      "description": "Filtrer les clients par type."
+    }
+  ],
+  "timestamp": 172</n}

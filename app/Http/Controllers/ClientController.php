@@ -52,7 +52,7 @@ class ClientController extends Controller
         $validator = Validator::make($request->all(), [
             'type' => 'required|string|in:particulier,entreprise',
             'nom' => 'required|string|max:255',
-            'email' => 'required|email|unique:clients,email',
+            'email' => 'required|email|unique:client,email',
             'telephone' => 'nullable|string|max:20',
             'adresse_facturation' => 'required|string|max:255',
             'ville_facturation' => 'required|string|max:100',
@@ -132,7 +132,7 @@ class ClientController extends Controller
         $validator = Validator::make($request->all(), [
             'type' => 'sometimes|string|in:particulier,entreprise',
             'nom' => 'sometimes|string|max:255',
-            'email' => 'sometimes|email|unique:clients,email,' . $id,
+            'email' => 'sometimes|email|unique:client,email,' . $id,
             'telephone' => 'nullable|string|max:20',
             'adresse_facturation' => 'sometimes|string|max:255',
             'ville_facturation' => 'sometimes|string|max:100',
@@ -498,7 +498,7 @@ class ClientController extends Controller
     {
         $validator = Validator::make($request->all(), [
             'ids' => 'required|array',
-            'ids.*' => 'exists:clients,id',
+            'ids.*' => 'exists:client,id',
             'data' => 'required|array',
             'data.delai_paiement' => 'nullable|integer|min:0',
             'data.devise' => 'nullable|string|size:3',
@@ -570,7 +570,7 @@ class ClientController extends Controller
         $validator = Validator::make($request->all(), [
             'type' => 'required|string|in:particulier,entreprise',
             'nom' => 'required|string|max:255',
-            'email' => 'required|email|unique:clients,email',
+            'email' => 'required|email|unique:client,email',
             'telephone' => 'nullable|string|max:20',
             'adresse_facturation' => 'required|string|max:255',
             'ville_facturation' => 'required|string|max:100',
@@ -617,7 +617,7 @@ class ClientController extends Controller
         $validator = Validator::make($request->all(), [
             'type' => 'sometimes|string|in:particulier,entreprise',
             'nom' => 'sometimes|string|max:255',
-            'email' => 'sometimes|email|unique:clients,email,' . $id,
+            'email' => 'sometimes|email|unique:client,email,' . $id,
             'telephone' => 'nullable|string|max:20',
             'adresse_facturation' => 'sometimes|string|max:255',
             'ville_facturation' => 'sometimes|string|max:100',
